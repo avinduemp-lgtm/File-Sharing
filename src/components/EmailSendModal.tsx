@@ -140,7 +140,7 @@ export const EmailSendModal: React.FC<EmailSendModalProps> = ({
         <div className="w-full max-w-2xl bg-white border border-slate-200 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
           <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
             <div className="flex items-center gap-2.5">
-              <Mail className="w-4 h-4 text-amber-700" />
+              <Mail className="w-4 h-4 text-orange-600" />
               <h2 className="font-display text-base font-semibold text-slate-900">
                 Send Transfer Link via Gmail
               </h2>
@@ -188,7 +188,7 @@ export const EmailSendModal: React.FC<EmailSendModalProps> = ({
                   value={toEmail}
                   onChange={(e) => setToEmail(e.target.value)}
                   placeholder="client@company.com"
-                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
                 />
               </div>
               <div>
@@ -201,7 +201,7 @@ export const EmailSendModal: React.FC<EmailSendModalProps> = ({
                   value={toName}
                   onChange={(e) => setToName(e.target.value)}
                   placeholder="Procurement / Engineering Lead"
-                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+                  className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
                 />
               </div>
             </div>
@@ -213,7 +213,7 @@ export const EmailSendModal: React.FC<EmailSendModalProps> = ({
               <select
                 value={selectedTemplateId}
                 onChange={(e) => applyTemplate(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+                className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
               >
                 {allTemplates.map((tpl) => (
                   <option key={tpl.templateId} value={tpl.templateId}>
@@ -233,7 +233,7 @@ export const EmailSendModal: React.FC<EmailSendModalProps> = ({
                 maxLength={VALIDATION_LIMITS.emailSubjectMax}
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+                className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
               />
             </div>
 
@@ -246,7 +246,7 @@ export const EmailSendModal: React.FC<EmailSendModalProps> = ({
                 required
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+                className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
               />
             </div>
           </div>
@@ -263,7 +263,7 @@ export const EmailSendModal: React.FC<EmailSendModalProps> = ({
               type="button"
               disabled={!toEmail.trim() || !subject.trim()}
               onClick={() => setShowConfirm(true)}
-              className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-white bg-amber-700 rounded-lg hover:bg-amber-800 transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-white bg-orange-600 rounded-lg hover:bg-orange-700 transition-colors cursor-pointer disabled:opacity-50"
             >
               <Send className="w-4 h-4" />
               Review &amp; Send Email

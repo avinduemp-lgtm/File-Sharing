@@ -28,10 +28,10 @@ export const EmailTemplatesView: React.FC<EmailTemplatesViewProps> = ({
   const [name, setName] = useState('');
   const [category, setCategory] = useState<TransferCategory>('datasheet');
   const [subject, setSubject] = useState(
-    'Electro Metal Pressings: {{transfer_title}}'
+    'Electro Metal Pressings (Pvt) Ltd — {{transfer_title}}'
   );
   const [body, setBody] = useState(
-    `Dear {{client_name}},\n\nPlease access your files for {{transfer_title}} using the secure link below:\n\nPackage: {{file_summary}}\nPortal Link: {{download_link}}\nExpires: {{expiry_date}}\n\nBest regards,\n{{sender_name}}\nElectro Metal Pressings Pvt Ltd`
+    `Dear {{client_name}},\n\nPlease access your electrical panel board engineering documents for {{transfer_title}} using the secure Electro Metal Pressings portal below:\n\nPackage: {{file_summary}}\nPortal Link: {{download_link}}\nExpires: {{expiry_date}}\n\nBest regards,\n{{sender_name}}\nElectro Metal Pressings (Pvt) Ltd | Since 1992\nwww.emp.lk`
   );
   const [saving, setSaving] = useState(false);
   const [savedFlag, setSavedFlag] = useState(false);
@@ -149,11 +149,11 @@ export const EmailTemplatesView: React.FC<EmailTemplatesViewProps> = ({
           <input
             type="text"
             required
-            placeholder="e.g., Export OEM Quotation & Drawing Pack"
+            placeholder="e.g., Main LV Switchboard — Tender & Drawing Pack"
             maxLength={VALIDATION_LIMITS.templateNameMax}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
           />
         </div>
 
@@ -164,7 +164,7 @@ export const EmailTemplatesView: React.FC<EmailTemplatesViewProps> = ({
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as TransferCategory)}
-            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
           >
             {Object.entries(CATEGORY_LABELS).map(([k, label]) => (
               <option key={k} value={k}>
@@ -184,7 +184,7 @@ export const EmailTemplatesView: React.FC<EmailTemplatesViewProps> = ({
             maxLength={VALIDATION_LIMITS.emailSubjectMax}
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
           />
         </div>
 
@@ -198,7 +198,7 @@ export const EmailTemplatesView: React.FC<EmailTemplatesViewProps> = ({
             maxLength={VALIDATION_LIMITS.templateBodyMax}
             value={body}
             onChange={(e) => setBody(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700 font-sans"
+            className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600 font-sans"
           />
         </div>
 
@@ -209,7 +209,7 @@ export const EmailTemplatesView: React.FC<EmailTemplatesViewProps> = ({
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-amber-700 text-white text-sm font-semibold rounded-lg hover:bg-amber-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-orange-600 text-white text-sm font-semibold rounded-lg hover:bg-orange-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
           >
             {savedFlag ? (
               <Check className="w-4 h-4" />

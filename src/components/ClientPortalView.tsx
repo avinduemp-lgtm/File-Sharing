@@ -20,6 +20,9 @@ import { getPortalShare, logPortalAccessEvent } from '../lib/transfersService';
 import {
   CATEGORY_LABELS,
   DEFAULT_BRANDING,
+  EMP_LOGO_PATH,
+  EMP_WEBSITE_LABEL,
+  EMP_WEBSITE_URL,
   formatBytes,
   formatDateTime,
   PortalShareRecord,
@@ -42,7 +45,7 @@ function getFileIcon(mime: string, name: string) {
     return <FileSpreadsheet className="w-5 h-5 text-emerald-700 shrink-0" />;
   }
   if (mime.includes('zip') || /\.(zip|rar|7z|tar)$/i.test(lower)) {
-    return <FileArchive className="w-5 h-5 text-amber-700 shrink-0" />;
+    return <FileArchive className="w-5 h-5 text-orange-600 shrink-0" />;
   }
   if (/\.(dwg|dxf|step|stp|iges|igs)$/i.test(lower)) {
     return <FileCode2 className="w-5 h-5 text-slate-700 shrink-0" />;
@@ -114,7 +117,7 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
   }, [shareId, isAdminPreview]);
 
   const branding = share?.branding || DEFAULT_BRANDING;
-  const accentColor = branding.accentColor || '#B45309';
+  const accentColor = branding.accentColor || '#EA580C';
 
   const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -204,28 +207,35 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {/* Three-Zone Portal Top Bar */}
       <header className="w-full bg-white border-b border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-6">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-6">
           <div className="flex items-center gap-3 min-w-0">
             {!emblemImgFailed ? (
               <img
-                src="/src/assets/images/emp_company_emblem_1796380839235.jpg"
+                src={EMP_LOGO_PATH}
                 alt={branding.companyName}
                 referrerPolicy="no-referrer"
                 onError={() => setEmblemImgFailed(true)}
-                className="w-9 h-9 rounded-lg object-cover border border-slate-200 shrink-0"
+                className="h-10 w-auto object-contain shrink-0"
               />
             ) : (
-              <div className="w-9 h-9 rounded-lg bg-slate-900 text-amber-500 flex items-center justify-center font-display font-bold text-xs shrink-0">
+              <div className="w-9 h-9 rounded-lg bg-orange-600 text-white flex items-center justify-center font-display font-bold text-xs shrink-0">
                 EMP
               </div>
             )}
-            <span className="font-display text-base font-bold text-slate-900 truncate whitespace-nowrap">
+            <span className="font-display text-sm sm:text-base font-bold text-slate-900 truncate whitespace-nowrap">
               {branding.companyName}
             </span>
           </div>
 
-          <div className="hidden md:flex items-center gap-4 text-xs text-slate-500 whitespace-nowrap shrink-0">
-            <span>Client Document Portal</span>
+          <div className="hidden md:flex items-center gap-3 text-xs text-slate-500 whitespace-nowrap shrink-0">
+            <a
+              href={EMP_WEBSITE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono font-medium text-orange-700 hover:underline"
+            >
+              {EMP_WEBSITE_LABEL}
+            </a>
             <span aria-hidden="true">·</span>
             <span>{branding.supportContact}</span>
           </div>
@@ -271,13 +281,13 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
 
         {!loading && (loadError || !share) && (
           <div className="bg-white border border-slate-200 rounded-xl p-8 sm:p-12 text-center max-w-xl mx-auto">
-            <AlertTriangle className="w-10 h-10 text-amber-600 mx-auto mb-4" />
+            <AlertTriangle className="w-10 h-10 text-orange-600 mx-auto mb-4" />
             <h1 className="font-display text-xl font-bold text-slate-900 mb-2">
               Transfer Link Unavailable
             </h1>
             <p className="text-sm text-slate-600 leading-relaxed">
               {loadError ||
-                'This file transfer link could not be found or may have been permanently deleted by Electro Metal Pressings Pvt Ltd.'}
+                'This file transfer link could not be found or may have been permanently deleted by Electro Metal Pressings (Pvt) Ltd.'}
             </p>
           </div>
         )}
@@ -289,8 +299,8 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
               <div className="relative h-40 sm:h-48 bg-slate-900 overflow-hidden">
                 {!bannerImgFailed && (
                   <img
-                    src="/src/assets/images/emp_portal_banner_1796380838745.jpg"
-                    alt="Electro Metal Pressings precision components"
+                    src="/src/assets/images/emp_panel_banner_1796383915644.jpg"
+                    alt="Electro Metal Pressings electrical panel boards and switchgear"
                     referrerPolicy="no-referrer"
                     onError={() => setBannerImgFailed(true)}
                     className="w-full h-full object-cover opacity-80"
@@ -298,11 +308,11 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/25" />
                 <div
-                  className="absolute bottom-0 inset-x-0 h-1"
+                  className="absolute bottom-0 inset-x-0 h-1.5"
                   style={{ backgroundColor: accentColor }}
                 />
                 <div className="absolute bottom-5 left-6 right-6 text-white">
-                  <p className="text-xs text-amber-300 font-medium mb-1">
+                  <p className="text-xs text-orange-300 font-medium mb-1">
                     {branding.tagline}
                   </p>
                   <h1
@@ -375,7 +385,7 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
                 </h3>
                 <p className="text-sm text-slate-600 max-w-md mx-auto">
                   {isRevoked
-                    ? 'The sender at Electro Metal Pressings Pvt Ltd has deactivated access to these files.'
+                    ? 'The sender at Electro Metal Pressings (Pvt) Ltd has deactivated access to these files.'
                     : 'For security compliance, download links expire automatically. Please contact our team to request an updated link.'}
                 </p>
                 <p className="text-xs text-slate-500 mt-4">
@@ -388,14 +398,14 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
             {needsUnlock && (
               <div className="p-6 sm:p-10 max-w-md mx-auto">
                 <div className="text-center mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 flex items-center justify-center mx-auto mb-3">
+                  <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 flex items-center justify-center mx-auto mb-3">
                     <Lock className="w-5 h-5" />
                   </div>
                   <h3 className="font-display text-lg font-semibold text-slate-900">
                     Passcode Required
                   </h3>
                   <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Enter the access passcode provided by Electro Metal Pressings Pvt Ltd to decrypt and preview these documents.
+                    Enter the access passcode provided by Electro Metal Pressings (Pvt) Ltd to decrypt and preview these panel documents.
                   </p>
                 </div>
 
@@ -416,7 +426,7 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
                       value={passcodeInput}
                       onChange={(e) => setPasscodeInput(e.target.value)}
                       placeholder="Enter passcode (e.g. EMP-XXXX-XXXX)"
-                      className="w-full px-4 py-3 text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+                      className="w-full px-4 py-3 text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
                     />
                   </div>
                   <button
@@ -518,7 +528,17 @@ export const ClientPortalView: React.FC<ClientPortalViewProps> = ({
 
             {/* Portal Footer */}
             <div className="px-6 sm:px-8 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
-              <span>{branding.footerNote}</span>
+              <span>
+                {branding.footerNote} ·{' '}
+                <a
+                  href={EMP_WEBSITE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-orange-700 hover:underline font-medium"
+                >
+                  {EMP_WEBSITE_LABEL}
+                </a>
+              </span>
               <span className="whitespace-nowrap shrink-0">
                 Support: {branding.supportContact}
               </span>

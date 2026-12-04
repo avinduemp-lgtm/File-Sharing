@@ -145,7 +145,9 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
     e.preventDefault();
     setErrorMsg(null);
     if (selectedFiles.length === 0) {
-      setErrorMsg('Please attach at least one datasheet, catalog, or document.');
+      setErrorMsg(
+        'Please attach at least one panel datasheet, catalog, GA drawing, or document.'
+      );
       return;
     }
     if (!title.trim()) {
@@ -372,7 +374,7 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                 onClick={() => !isSubmitting && fileInputRef.current?.click()}
                 className={`border-2 border-dashed rounded-xl p-6 text-center transition-colors cursor-pointer ${
                   dragOver
-                    ? 'border-amber-700 bg-amber-50/50'
+                    ? 'border-orange-600 bg-orange-50/60'
                     : 'border-slate-300 bg-slate-50/60 hover:border-slate-400'
                 }`}
               >
@@ -383,9 +385,9 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                   className="hidden"
                   onChange={(e) => handleFilesAdded(e.target.files)}
                 />
-                <UploadCloud className="w-8 h-8 text-amber-700 mx-auto mb-2" />
+                <UploadCloud className="w-8 h-8 text-orange-600 mx-auto mb-2" />
                 <p className="text-sm font-semibold text-slate-900">
-                  Drop datasheets, catalogs, PDFs, or CAD archives here
+                  Drop panel datasheets, LV switchboard catalogs, GA drawings, or FAT PDFs here
                 </p>
                 <p className="text-xs text-slate-500 mt-1">
                   Or click to browse · Up to {VALIDATION_LIMITS.maxFilesPerTransfer} files per package · Resumable Drive Upload
@@ -403,7 +405,7 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                       </span>
                     </span>
                     {totalBytes > 25 * 1024 * 1024 && (
-                      <span className="text-amber-800 font-medium">
+                      <span className="text-orange-700 font-medium">
                         Exceeds 25 MB mail limit — routed via Google Drive
                       </span>
                     )}
@@ -440,7 +442,7 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                               {prog && prog.status === 'uploading' && (
                                 <div className="mt-1.5 h-1.5 w-full bg-slate-200 rounded-full overflow-hidden">
                                   <div
-                                    className="h-full bg-amber-700 transition-all duration-150"
+                                    className="h-full bg-orange-600 transition-all duration-150"
                                     style={{ width: `${pct}%` }}
                                   />
                                 </div>
@@ -484,8 +486,8 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                     maxLength={VALIDATION_LIMITS.titleMax}
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="e.g., Copper Busbar Series B-400 Datasheets"
-                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+                    placeholder="e.g., 1600A Main LV Switchboard — GA Drawings & Datasheets"
+                    className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
                   />
                 </div>
 
@@ -499,7 +501,7 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                       onChange={(e) =>
                         setCategory(e.target.value as TransferCategory)
                       }
-                      className="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+                      className="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
                     >
                       {Object.entries(CATEGORY_LABELS).map(([k, label]) => (
                         <option key={k} value={k}>
@@ -515,7 +517,7 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                     <select
                       value={expiryDays}
                       onChange={(e) => setExpiryDays(Number(e.target.value))}
-                      className="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+                      className="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
                     >
                       <option value={1}>24 Hours</option>
                       <option value={3}>3 Days</option>
@@ -535,8 +537,8 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                     maxLength={VALIDATION_LIMITS.messageMax}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Add drawing revision notes or handling instructions shown on the download portal."
-                    className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+                    placeholder="Add switchboard specification notes, drawing revision numbers, or inspection instructions shown on the portal."
+                    className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
                   />
                 </div>
               </div>
@@ -550,7 +552,7 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                 <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
                   <label className="flex items-center justify-between gap-3 cursor-pointer">
                     <div className="flex items-center gap-2.5">
-                      <Lock className="w-4 h-4 text-amber-700 shrink-0" />
+                      <Lock className="w-4 h-4 text-orange-600 shrink-0" />
                       <div>
                         <span className="block text-sm font-semibold text-slate-900">
                           Password-Protected Link
@@ -564,7 +566,7 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                       type="checkbox"
                       checked={requirePasscode}
                       onChange={(e) => setRequirePasscode(e.target.checked)}
-                      className="w-4 h-4 accent-amber-700 cursor-pointer"
+                      className="w-4 h-4 accent-orange-600 cursor-pointer"
                     />
                   </label>
 
@@ -576,7 +578,7 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                           type="text"
                           value={passcode}
                           onChange={(e) => setPasscode(e.target.value)}
-                          className="w-full pl-8 pr-3 py-2 text-xs font-mono bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-amber-700"
+                          className="w-full pl-8 pr-3 py-2 text-xs font-mono bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-orange-600"
                         />
                       </div>
                       <button
@@ -621,7 +623,7 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                       type="checkbox"
                       checked={sendEmailNow}
                       onChange={(e) => setSendEmailNow(e.target.checked)}
-                      className="w-4 h-4 accent-amber-700 cursor-pointer"
+                      className="w-4 h-4 accent-orange-600 cursor-pointer"
                     />
                   </label>
 
@@ -635,7 +637,7 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                           value={recipientEmail}
                           onChange={(e) => setRecipientEmail(e.target.value)}
                           placeholder="Client email (required)"
-                          className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-amber-700"
+                          className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-orange-600"
                         />
                         <input
                           type="text"
@@ -643,14 +645,14 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                           value={recipientName}
                           onChange={(e) => setRecipientName(e.target.value)}
                           placeholder="Client name"
-                          className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-amber-700"
+                          className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-orange-600"
                         />
                       </div>
 
                       <select
                         value={templateId}
                         onChange={(e) => handleTemplateSelect(e.target.value)}
-                        className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-amber-700"
+                        className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-orange-600"
                       >
                         {allTemplates.map((tpl) => (
                           <option key={tpl.templateId} value={tpl.templateId}>
@@ -665,14 +667,14 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                         value={emailSubject}
                         onChange={(e) => setEmailSubject(e.target.value)}
                         placeholder="Email subject"
-                        className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-amber-700"
+                        className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-orange-600"
                       />
 
                       <textarea
                         rows={4}
                         value={emailBody}
                         onChange={(e) => setEmailBody(e.target.value)}
-                        className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-amber-700"
+                        className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-orange-600"
                       />
                     </div>
                   )}
@@ -700,7 +702,7 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
                 type="button"
                 disabled={isSubmitting || selectedFiles.length === 0}
                 onClick={handleSubmitForm}
-                className="px-5 py-2 text-sm font-semibold text-white bg-amber-700 rounded-lg hover:bg-amber-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 text-sm font-semibold text-white bg-orange-600 rounded-lg hover:bg-orange-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting
                   ? 'Uploading & Creating...'

@@ -42,7 +42,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
               className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
                 variant === 'danger'
                   ? 'bg-red-50 text-red-700'
-                  : 'bg-amber-50 text-amber-800'
+                  : 'bg-orange-50 text-orange-700'
               }`}
             >
               {variant === 'danger' ? (
@@ -98,7 +98,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             className={`px-4 py-2 text-sm font-semibold text-white rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 ${
               variant === 'danger'
                 ? 'bg-red-600 hover:bg-red-700'
-                : 'bg-amber-700 hover:bg-amber-800'
+                : 'bg-orange-600 hover:bg-orange-700'
             }`}
           >
             {busy ? 'Processing...' : confirmLabel}

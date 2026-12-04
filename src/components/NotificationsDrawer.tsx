@@ -32,7 +32,7 @@ function eventIcon(type: AccessEventRecord['eventType']) {
     case 'downloaded':
       return <Download className="w-4 h-4 text-emerald-700" />;
     case 'previewed':
-      return <Eye className="w-4 h-4 text-amber-700" />;
+      return <Eye className="w-4 h-4 text-orange-600" />;
     case 'unlocked':
       return <KeyRound className="w-4 h-4 text-slate-700" />;
     default:
@@ -82,7 +82,7 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({
       <div className="w-full max-w-md bg-white h-full border-l border-slate-200 flex flex-col shadow-2xl">
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
           <div className="flex items-center gap-2.5">
-            <Bell className="w-4 h-4 text-amber-700" />
+            <Bell className="w-4 h-4 text-orange-600" />
             <h2 className="font-display text-base font-semibold text-slate-900">
               Activity &amp; Expiry Alerts
             </h2>
@@ -141,7 +141,7 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({
                         {isExpired ? (
                           <AlertTriangle className="w-4 h-4 text-red-600 mt-0.5 shrink-0" />
                         ) : (
-                          <Clock className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
+                          <Clock className="w-4 h-4 text-orange-600 mt-0.5 shrink-0" />
                         )}
                         <div className="min-w-0 flex-1">
                           <p className="text-sm font-medium text-slate-900 truncate">
@@ -175,7 +175,7 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({
 
             {events.length === 0 ? (
               <p className="text-xs text-slate-500 py-4">
-                When clients open a link, unlock a passcode, preview a datasheet, or download files, events appear here immediately.
+                When clients open a link, unlock a passcode, preview a panel datasheet or schematic, or download files, events appear here immediately.
               </p>
             ) : (
               <div className="space-y-2">
@@ -192,7 +192,7 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({
                       className={`p-3.5 rounded-lg border transition-colors ${
                         ev.isRead
                           ? 'bg-white border-slate-200'
-                          : 'bg-amber-50/50 border-amber-200'
+                          : 'bg-orange-50/60 border-orange-200'
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -206,7 +206,7 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onMarkEventRead(ev.shareId, ev.eventId)}
-                                className="text-[11px] font-medium text-amber-800 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                                className="text-[11px] font-medium text-orange-700 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                               >
                                 Mark read
                               </button>

@@ -30,13 +30,17 @@ export const VALIDATION_LIMITS = {
   templateBodyMax: 4000,
 } as const;
 
+export const EMP_LOGO_PATH = '/assets/aistudio/1000212140-removebg-preview__1__426c4e0e.png';
+export const EMP_WEBSITE_URL = 'https://www.emp.lk';
+export const EMP_WEBSITE_LABEL = 'www.emp.lk';
+
 export const CATEGORY_LABELS: Record<TransferCategory, string> = {
-  datasheet: 'Technical Datasheet',
-  catalog: 'Product Catalog',
-  cad_drawing: 'CAD & Tooling Drawing',
-  quality_cert: 'Quality & Compliance Certificate',
-  rfq_package: 'RFQ Engineering Package',
-  general: 'Client Document Package',
+  datasheet: 'Panel Board & Switchgear Datasheet',
+  catalog: 'LV Switchboard & Enclosure Catalog',
+  cad_drawing: 'GA Drawing & Single-Line Schematic',
+  quality_cert: 'FAT / Type-Test & IEC Certificate',
+  rfq_package: 'Panel Board BOQ & Tender Package',
+  general: 'As-Built Panel Documentation',
 };
 
 export interface TransferFileItem {
@@ -60,12 +64,12 @@ export interface PortalBranding {
 }
 
 export const DEFAULT_BRANDING: PortalBranding = {
-  companyName: 'Electro Metal Pressings Pvt Ltd',
-  tagline: 'Precision Electrical Stampings, Busbars & Progressive Tooling',
-  accentColor: '#B45309',
-  welcomeHeadline: 'Your Engineering & Technical Document Package is Ready',
-  supportContact: 'engineering@electrometalpressings.com',
-  footerNote: 'Confidential client documentation issued by Electro Metal Pressings Pvt Ltd. Verified via Google Drive.',
+  companyName: 'Electro Metal Pressings (Pvt) Ltd',
+  tagline: 'Electrical Panel Boards, LV Switchgear & Enclosures · Since 1992',
+  accentColor: '#EA580C',
+  welcomeHeadline: 'Your Electrical Panel Board Engineering Package is Ready',
+  supportContact: 'www.emp.lk · info@emp.lk',
+  footerNote: 'Official electrical panel board documentation issued by Electro Metal Pressings (Pvt) Ltd (www.emp.lk).',
   showBanner: true,
 };
 
@@ -145,52 +149,54 @@ export interface EmailTemplateRecord {
 export const BUILT_IN_EMAIL_TEMPLATES: Omit<EmailTemplateRecord, 'ownerId'>[] = [
   {
     templateId: 'tpl_datasheet_dispatch',
-    name: 'Technical Datasheet Dispatch',
+    name: 'Switchgear & Panel Datasheet Dispatch',
     category: 'datasheet',
-    subject: 'Electro Metal Pressings: Technical Datasheets — {{transfer_title}}',
+    subject: 'Electro Metal Pressings (emp.lk): Panel Datasheets — {{transfer_title}}',
     body: `Dear {{client_name}},
 
-Please find the requested technical datasheets and material specifications for {{transfer_title}} prepared by Electro Metal Pressings Pvt Ltd.
+Please find the requested electrical panel board datasheets, breaker schedules, and component specifications for {{transfer_title}} prepared by Electro Metal Pressings (Pvt) Ltd.
 
-Because these high-resolution engineering documents exceed standard 25 MB email attachment limits, we have hosted them on our secure client download portal:
+Because these detailed engineering files exceed the standard 25 MB email attachment limit, we have hosted them on our secure client download portal:
 
 Package Summary: {{file_summary}}
 Access Portal: {{download_link}}
 Link Expires: {{expiry_date}}
 
-You can preview all documents directly in your browser before downloading. Please reply to this email if you require additional dimensional tolerances or test reports.
+You can preview all datasheets directly in your browser before downloading. Please reply to this email if you require additional busbar ratings or IP enclosure details.
 
 Best regards,
 {{sender_name}}
-Electro Metal Pressings Pvt Ltd`,
+Electro Metal Pressings (Pvt) Ltd | Since 1992
+Web: www.emp.lk`,
   },
   {
     templateId: 'tpl_catalog_release',
-    name: 'Product Catalog & Spec Book',
+    name: 'LV Switchboard & Enclosure Catalog',
     category: 'catalog',
-    subject: 'Electro Metal Pressings Pvt Ltd — Product Catalog: {{transfer_title}}',
+    subject: 'Electro Metal Pressings (emp.lk) — Panel Board Catalog: {{transfer_title}}',
     body: `Hello {{client_name}},
 
-Thank you for your interest in Electro Metal Pressings Pvt Ltd. We have compiled our latest product catalog and component specifications ({{transfer_title}}) for your review.
+Thank you for your inquiry with Electro Metal Pressings (Pvt) Ltd. We have compiled our latest electrical panel board, MCC/PCC switchboard, and enclosure product catalog ({{transfer_title}}) for your engineering and procurement review.
 
 Package Summary: {{file_summary}}
 Open Branded Portal: {{download_link}}
 Available Until: {{expiry_date}}
 
-You may inspect the catalog pages online or download the complete package for your procurement and engineering teams.
+You may preview the catalog pages online or download the complete package for your project team.
 
 Warm regards,
 {{sender_name}}
-Electro Metal Pressings Pvt Ltd`,
+Electro Metal Pressings (Pvt) Ltd | Since 1992
+Web: www.emp.lk`,
   },
   {
     templateId: 'tpl_cad_tooling',
-    name: 'CAD & Tooling Drawing Package',
+    name: 'GA Drawings & Single-Line Schematics',
     category: 'cad_drawing',
-    subject: 'Confidential Tooling & CAD Files: {{transfer_title}}',
+    subject: 'Panel GA Drawings & Wiring Schematics: {{transfer_title}}',
     body: `Dear {{client_name}},
 
-The CAD models, progressive die layouts, and tolerance drawings for {{transfer_title}} are ready for your engineering review.
+The General Arrangement (GA) panel drawings, Single-Line Diagrams (SLD), and control wiring schematics for {{transfer_title}} are ready for your engineering review and approval.
 
 Package Summary: {{file_summary}}
 Secure Portal Link: {{download_link}}
@@ -198,30 +204,32 @@ Expiry Date: {{expiry_date}}
 
 {{security_note}}
 
-Kindly review and confirm drawing sign-off prior to production tooling release.
+Kindly review and confirm drawing sign-off prior to panel fabrication and assembly.
 
 Regards,
 {{sender_name}}
-Electro Metal Pressings Pvt Ltd`,
+Electro Metal Pressings (Pvt) Ltd | Since 1992
+Web: www.emp.lk`,
   },
   {
     templateId: 'tpl_quality_compliance',
-    name: 'Quality & Inspection Certificates',
+    name: 'FAT / IEC Type-Test & QA Certificates',
     category: 'quality_cert',
-    subject: 'QA / Material Compliance Certificates — {{transfer_title}}',
+    subject: 'Panel FAT Reports & IEC Compliance — {{transfer_title}}',
     body: `Dear {{client_name}},
 
-Enclosed via our secure transfer portal are the material test certificates, RoHS/REACH compliance records, and dimensional inspection reports for {{transfer_title}}.
+Enclosed via our secure transfer portal are the Factory Acceptance Test (FAT) reports, dielectric/insulation test records, and IEC 61439 compliance certificates for {{transfer_title}}.
 
 Package Summary: {{file_summary}}
 Download & Preview Link: {{download_link}}
 Valid Until: {{expiry_date}}
 
-Please reach out if your quality assurance team requires batch-specific traceability documentation.
+Please reach out if your commissioning or QA team requires additional inspection documentation.
 
 Sincerely,
 {{sender_name}}
-Electro Metal Pressings Pvt Ltd`,
+Electro Metal Pressings (Pvt) Ltd | Since 1992
+Web: www.emp.lk`,
   },
 ];
 

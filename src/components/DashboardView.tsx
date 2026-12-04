@@ -52,6 +52,9 @@ import {
   CATEGORY_LABELS,
   DEFAULT_BRANDING,
   EmailTemplateRecord,
+  EMP_LOGO_PATH,
+  EMP_WEBSITE_LABEL,
+  EMP_WEBSITE_URL,
   formatBytes,
   formatDateShort,
   formatDateTime,
@@ -275,17 +278,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-slate-900 text-slate-200 border-r border-slate-800">
-        <div className="px-6 py-5 border-b border-slate-800 flex items-center gap-3">
+        <div className="px-5 py-5 border-b border-slate-800 flex items-center gap-3">
           {!emblemError ? (
-            <img
-              src="/src/assets/images/emp_company_emblem_1796380839235.jpg"
-              alt="Electro Metal Pressings"
-              referrerPolicy="no-referrer"
-              onError={() => setEmblemError(true)}
-              className="w-9 h-9 rounded-lg object-cover border border-slate-700 shrink-0"
-            />
+            <div className="bg-white rounded-lg px-2 py-1 shrink-0 border border-slate-700/60">
+              <img
+                src={EMP_LOGO_PATH}
+                alt="Electro Metal Pressings (Pvt) Ltd"
+                referrerPolicy="no-referrer"
+                onError={() => setEmblemError(true)}
+                className="h-9 w-auto object-contain"
+              />
+            </div>
           ) : (
-            <div className="w-9 h-9 rounded-lg bg-amber-700 text-white flex items-center justify-center font-display font-bold text-xs shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-orange-600 text-white flex items-center justify-center font-display font-bold text-xs shrink-0">
               EMP
             </div>
           )}
@@ -294,7 +299,15 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               Electro Metal Pressings
             </p>
             <p className="text-[11px] text-slate-400 truncate">
-              Transfer Control Center
+              Panel Transfer Hub ·{' '}
+              <a
+                href={EMP_WEBSITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-orange-400 hover:text-orange-300 underline"
+              >
+                {EMP_WEBSITE_LABEL}
+              </a>
             </p>
           </div>
         </div>
@@ -386,7 +399,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <Bell className="w-4 h-4 text-slate-600" />
                 <span className="hidden sm:inline">Alerts</span>
                 {totalAlertBadge > 0 && (
-                  <span className="font-mono text-[11px] font-semibold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">
+                  <span className="font-mono text-[11px] font-semibold text-orange-800 bg-orange-100 px-1.5 py-0.5 rounded">
                     {totalAlertBadge}
                   </span>
                 )}
@@ -395,7 +408,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowNewModal(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-amber-700 rounded-lg hover:bg-amber-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-orange-600 rounded-lg hover:bg-orange-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>New Transfer</span>
@@ -440,9 +453,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         {/* Real-Time Toast Notification */}
         {toastEvent && (
           <div className="fixed bottom-5 right-5 z-40 max-w-sm bg-slate-900 text-white border border-slate-700 rounded-xl shadow-xl p-4 flex items-start gap-3">
-            <Bell className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+            <Bell className="w-4 h-4 text-orange-400 mt-0.5 shrink-0" />
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-amber-300">
+              <p className="text-xs font-semibold text-orange-300">
                 Real-Time File Access
               </p>
               <p className="text-xs text-white mt-0.5 truncate">
@@ -503,7 +516,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                   <p
                     className={`font-mono text-2xl font-semibold mt-1.5 ${
                       metrics.expiringCount > 0
-                        ? 'text-amber-700'
+                        ? 'text-orange-700'
                         : 'text-slate-900'
                     }`}
                   >
@@ -526,8 +539,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search transfers, client emails, or filenames..."
-                    className="w-full pl-10 pr-4 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+                    placeholder="Search panel datasheets, catalogs, GA drawings, or client emails..."
+                    className="w-full pl-10 pr-4 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
                   />
                 </div>
 
@@ -575,14 +588,14 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     </h2>
                     <p className="text-sm text-slate-500 max-w-md mx-auto mb-6">
                       {transfers.length === 0
-                        ? 'Upload datasheets, catalogs, or engineering packages to Google Drive and generate branded client download portals.'
+                        ? 'Upload electrical panel board datasheets, LV switchboard catalogs, GA drawings, or FAT packages to Google Drive and generate branded client download portals.'
                         : 'Try clearing your search query or switching the status filter.'}
                     </p>
                     {transfers.length === 0 && (
                       <button
                         type="button"
                         onClick={() => setShowNewModal(true)}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-amber-700 rounded-lg hover:bg-amber-800 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-orange-600 rounded-lg hover:bg-orange-700 transition-colors cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                         Create First Transfer
@@ -608,7 +621,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setSelectedTransfer(t)}
-                                className="font-display text-sm font-semibold text-slate-900 hover:text-amber-800 text-left truncate cursor-pointer"
+                                className="font-display text-sm font-semibold text-slate-900 hover:text-orange-700 text-left truncate cursor-pointer"
                               >
                                 {t.title}
                               </button>
@@ -617,7 +630,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                                   title="Password-protected link"
                                   className="inline-flex items-center gap-1 text-xs text-slate-600"
                                 >
-                                  <Lock className="w-3.5 h-3.5 text-amber-700" />
+                                  <Lock className="w-3.5 h-3.5 text-orange-600" />
                                   Protected
                                 </span>
                               )}
@@ -642,7 +655,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                                   state === 'expired' || state === 'revoked'
                                     ? 'text-red-700'
                                     : state === 'expiring_soon'
-                                    ? 'text-amber-700'
+                                    ? 'text-orange-700'
                                     : 'text-emerald-700'
                                 }`}
                               >
@@ -769,7 +782,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setEmailModalTransfer(selectedTransfer)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-amber-700 rounded-lg hover:bg-amber-800 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-orange-600 rounded-lg hover:bg-orange-700 cursor-pointer"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   Send via Gmail
@@ -799,7 +812,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                         href={f.previewUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-medium text-amber-800 hover:underline whitespace-nowrap shrink-0"
+                        className="text-xs font-medium text-orange-700 hover:underline whitespace-nowrap shrink-0"
                       >
                         Drive Preview
                       </a>

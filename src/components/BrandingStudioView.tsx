@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Check, Eye, FileText, Lock, Palette, RotateCcw } from 'lucide-react';
 import {
   DEFAULT_BRANDING,
+  EMP_LOGO_PATH,
   PortalBranding,
   VALIDATION_LIMITS,
 } from '../types/transfer';
@@ -12,11 +13,11 @@ interface BrandingStudioViewProps {
 }
 
 const ACCENT_PRESETS = [
-  { label: 'Precision Copper', value: '#B45309' },
+  { label: 'EMP Safety Orange', value: '#EA580C' },
   { label: 'Industrial Navy', value: '#1E3A8A' },
   { label: 'Slate Graphite', value: '#334155' },
   { label: 'Circuit Emerald', value: '#047857' },
-  { label: 'Oxide Crimson', value: '#B91C1C' },
+  { label: 'Signal Red', value: '#DC2626' },
 ];
 
 export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
@@ -27,6 +28,7 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
   const [saving, setSaving] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
   const [bannerError, setBannerError] = useState(false);
+  const [logoError, setLogoError] = useState(false);
 
   useEffect(() => {
     setForm(branding);
@@ -57,7 +59,7 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
               Client Portal Branding
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Applied to every new Electro Metal Pressings Pvt Ltd customer download portal.
+              Applied to every new Electro Metal Pressings (Pvt) Ltd customer download portal.
             </p>
           </div>
           <button
@@ -81,7 +83,7 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
               maxLength={VALIDATION_LIMITS.nameMax}
               value={form.companyName}
               onChange={(e) => setForm({ ...form, companyName: e.target.value })}
-              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
             />
           </div>
 
@@ -94,7 +96,7 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
               maxLength={VALIDATION_LIMITS.taglineMax}
               value={form.tagline}
               onChange={(e) => setForm({ ...form, tagline: e.target.value })}
-              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
             />
           </div>
 
@@ -109,7 +111,7 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
               onChange={(e) =>
                 setForm({ ...form, welcomeHeadline: e.target.value })
               }
-              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
             />
           </div>
 
@@ -152,7 +154,7 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
 
           <div>
             <label className="block text-xs font-medium text-slate-700 mb-1.5">
-              Customer Support Email / Phone
+              Website &amp; Support Contact
             </label>
             <input
               type="text"
@@ -161,7 +163,7 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
               onChange={(e) =>
                 setForm({ ...form, supportContact: e.target.value })
               }
-              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
             />
           </div>
 
@@ -174,17 +176,17 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
               maxLength={VALIDATION_LIMITS.footerNoteMax}
               value={form.footerNote}
               onChange={(e) => setForm({ ...form, footerNote: e.target.value })}
-              className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-700/20 focus:border-amber-700"
+              className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600/20 focus:border-orange-600"
             />
           </div>
 
           <label className="flex items-center justify-between gap-4 p-3.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
             <div>
               <span className="block text-sm font-medium text-slate-900">
-                Show Precision Stamping Header Banner
+                Show Switchgear &amp; Panel Board Header Banner
               </span>
               <span className="block text-xs text-slate-500">
-                Displays the Electro Metal Pressings metallic header imagery at the top of the portal.
+                Displays the Electro Metal Pressings electrical panel board header imagery at the top of the portal.
               </span>
             </div>
             <input
@@ -193,7 +195,7 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
               onChange={(e) =>
                 setForm({ ...form, showBanner: e.target.checked })
               }
-              className="w-4 h-4 accent-amber-700 cursor-pointer"
+              className="w-4 h-4 accent-orange-600 cursor-pointer"
             />
           </label>
         </div>
@@ -205,7 +207,7 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white text-sm font-semibold rounded-lg hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-orange-600 text-white text-sm font-semibold rounded-lg hover:bg-orange-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
           >
             {savedNotice && <Check className="w-4 h-4" />}
             {saving ? 'Saving...' : 'Save Branding'}
@@ -219,16 +221,36 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
           <h3 className="text-xs font-semibold text-slate-500 tracking-wide">
             Live Client Download Portal Preview
           </h3>
-          <span className="text-xs text-slate-500">Desktop &amp; Mobile View</span>
+          <span className="text-xs text-slate-500">www.emp.lk · Desktop &amp; Mobile</span>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+          <div className="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              {!logoError && (
+                <img
+                  src={EMP_LOGO_PATH}
+                  alt={form.companyName}
+                  referrerPolicy="no-referrer"
+                  onError={() => setLogoError(true)}
+                  className="h-8 w-auto object-contain shrink-0"
+                />
+              )}
+              <span className="text-xs font-semibold text-slate-900 truncate">
+                {form.companyName}
+              </span>
+            </div>
+            <span className="text-[11px] font-mono text-orange-700 shrink-0">
+              www.emp.lk
+            </span>
+          </div>
+
           {form.showBanner && (
             <div className="relative h-32 bg-slate-900 overflow-hidden">
               {!bannerError && (
                 <img
-                  src="/src/assets/images/emp_portal_banner_1796380838745.jpg"
-                  alt="Portal header preview"
+                  src="/src/assets/images/emp_panel_banner_1796383915644.jpg"
+                  alt="Electrical panel board portal header preview"
                   referrerPolicy="no-referrer"
                   onError={() => setBannerError(true)}
                   className="w-full h-full object-cover opacity-80"
@@ -241,7 +263,7 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
               />
               <div className="absolute bottom-3.5 left-5 right-5 text-white">
                 <p className="font-display text-base font-bold truncate">
-                  {form.companyName || 'Electro Metal Pressings Pvt Ltd'}
+                  {form.companyName || 'Electro Metal Pressings (Pvt) Ltd'}
                 </p>
                 <p className="text-xs text-slate-300 truncate">{form.tagline}</p>
               </div>
@@ -263,13 +285,13 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
           <div className="p-6 space-y-5">
             <div>
               <p className="text-xs font-medium text-slate-500 mb-1">
-                Technical Datasheet · 2 files · 68.4 MB
+                Panel Board &amp; Switchgear Datasheet · 2 files · 68.4 MB
               </p>
               <h4 className="font-display text-lg font-semibold text-slate-900">
                 {form.welcomeHeadline}
               </h4>
               <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                Sample package: Copper Busbar Series B-400 CAD Drawings &amp; Thermal Ratings.
+                Sample package: 1600A Main LV Switchboard GA Drawings, Single-Line Diagram &amp; Type-Test Specs.
               </p>
             </div>
 
@@ -279,7 +301,7 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
                   <FileText className="w-4 h-4 text-slate-500 shrink-0" />
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-slate-900 truncate">
-                      EMP-Busbar-B400-Catalog.pdf
+                      EMP-LV-Switchboard-1600A-GA.pdf
                     </p>
                     <p className="text-xs font-mono text-slate-500">42.1 MB</p>
                   </div>
@@ -299,7 +321,7 @@ export const BrandingStudioView: React.FC<BrandingStudioViewProps> = ({
               </div>
               <div className="p-3.5 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <Lock className="w-4 h-4 text-amber-700 shrink-0" />
+                  <Lock className="w-4 h-4 text-orange-600 shrink-0" />
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-slate-900 truncate">
                       Passcode-protected downloads supported

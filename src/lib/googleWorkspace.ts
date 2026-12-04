@@ -272,7 +272,7 @@ export async function sendTransferEmailViaGmail(
   const safePortalUrl = params.portalUrl.startsWith('http') ? params.portalUrl : '#';
   const safeAccent = /^#[0-9a-fA-F]{6}$/.test(params.accentColor)
     ? params.accentColor
-    : '#B45309';
+    : '#EA580C';
 
   const htmlBody = `<!DOCTYPE html>
 <html>
@@ -282,8 +282,8 @@ export async function sendTransferEmailViaGmail(
         <td align="center">
           <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
             <tr>
-              <td style="background-color:#0f172a;padding:24px 28px;border-bottom:3px solid ${safeAccent};">
-                <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#cbd5e1;margin-bottom:6px;">Secure Client File Transfer</div>
+              <td style="background-color:#0f172a;padding:24px 28px;border-bottom:4px solid ${safeAccent};">
+                <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#fdba74;margin-bottom:6px;">Electrical Panel Board Documentation · Since 1992</div>
                 <div style="font-size:20px;font-weight:700;color:#ffffff;">${escapeHtml(params.companyName)}</div>
               </td>
             </tr>
@@ -298,14 +298,14 @@ export async function sendTransferEmailViaGmail(
                   <tr>
                     <td style="background-color:${safeAccent};border-radius:8px;">
                       <a href="${escapeHtml(safePortalUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:13px 24px;font-size:14px;font-weight:600;color:#ffffff;text-decoration:none;">
-                        Preview &amp; Download Files
+                        Preview &amp; Download Panel Files
                       </a>
                     </td>
                   </tr>
                 </table>
                 ${
                   params.isPasswordProtected
-                    ? `<div style="padding:12px 14px;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;color:#334155;margin-top:16px;">
+                    ? `<div style="padding:12px 14px;background-color:#fff7ed;border:1px solid #fed7aa;border-radius:8px;font-size:13px;color:#7c2d12;margin-top:16px;">
                         <strong>Passcode Required:</strong> This transfer is protected by an access passcode. If you do not have the passcode separately, please reply to ${escapeHtml(params.senderName)}.
                       </div>`
                     : ''
@@ -314,7 +314,7 @@ export async function sendTransferEmailViaGmail(
             </tr>
             <tr>
               <td style="padding:18px 28px;background-color:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">
-                Sent via ${escapeHtml(params.companyName)} Secure Transfer Portal &middot; Direct link: <a href="${escapeHtml(safePortalUrl)}" style="color:#0f172a;">${escapeHtml(safePortalUrl)}</a>
+                Sent via ${escapeHtml(params.companyName)} (<a href="https://www.emp.lk" style="color:#c2410c;text-decoration:none;">www.emp.lk</a>) &middot; Direct link: <a href="${escapeHtml(safePortalUrl)}" style="color:#0f172a;">${escapeHtml(safePortalUrl)}</a>
               </td>
             </tr>
           </table>
