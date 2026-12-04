@@ -1,0 +1,357 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 4 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidCategory(cat) {
+      return cat in ['datasheet', 'catalog', 'cad_drawing', 'quality_cert', 'rfq_package', 'general'];
+    }
+
+    function isValidFileList(files, minSize) {
+      return files is list
+        && files.size() >= minSize
+        && files.size() <= 50
+        && (
+          files.size() == 0 || (
+            files[0] is map
+            && files[0].keys().hasAll(['driveFileId', 'name', 'size', 'mimeType', 'previewUrl', 'downloadUrl'])
+            && files[0].keys().hasOnly(['driveFileId', 'name', 'size', 'mimeType', 'previewUrl', 'downloadUrl', 'thumbnailUrl'])
+            && files[0].driveFileId is string && files[0].driveFileId.size() >= 1 && files[0].driveFileId.size() <= 256
+            && files[0].name is string && files[0].name.size() >= 1 && files[0].name.size() <= 255
+            && files[0].size is number && files[0].size >= 0
+            && files[0].mimeType is string && files[0].mimeType.size() >= 1 && files[0].mimeType.size() <= 160
+            && files[0].previewUrl is string && files[0].previewUrl.size() <= 1000
+            && files[0].downloadUrl is string && files[0].downloadUrl.size() <= 1000
+          )
+        );
+    }
+
+    function isValidBranding(b) {
+      return b is map
+        && b.keys().hasAll(['companyName', 'tagline', 'accentColor', 'welcomeHeadline', 'supportContact', 'footerNote', 'showBanner'])
+        && b.keys().hasOnly(['companyName', 'tagline', 'accentColor', 'welcomeHeadline', 'supportContact', 'footerNote', 'showBanner'])
+        && b.companyName is string && b.companyName.size() >= 1 && b.companyName.size() <= 120
+        && b.tagline is string && b.tagline.size() <= 180
+        && b.accentColor is string && b.accentColor.size() == 7 && b.accentColor.matches('^#[0-9a-fA-F]{6}$')
+        && b.welcomeHeadline is string && b.welcomeHeadline.size() <= 160
+        && b.supportContact is string && b.supportContact.size() <= 160
+        && b.footerNote is string && b.footerNote.size() <= 240
+        && b.showBanner is bool;
+    }
+
+    // 3. Validation Blueprints
+    function isValidTransfer(data) {
+      return data.keys().hasAll([
+          'transferId', 'shareId', 'ownerId', 'senderName', 'senderEmail',
+          'recipientName', 'recipientEmail', 'title', 'category', 'message',
+          'isPasswordProtected', 'status', 'expiresAtMs', 'fileCount',
+          'totalSizeBytes', 'files', 'emailSent', 'emailSubject',
+          'emailSentAtMs', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'transferId', 'shareId', 'ownerId', 'senderName', 'senderEmail',
+          'recipientName', 'recipientEmail', 'title', 'category', 'message',
+          'isPasswordProtected', 'status', 'expiresAtMs', 'fileCount',
+          'totalSizeBytes', 'files', 'emailSent', 'emailSubject',
+          'emailSentAtMs', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.transferId)
+        && isValidId(data.shareId)
+        && data.ownerId is string && data.ownerId == request.auth.uid && data.ownerId.size() <= 128
+        && data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 120
+        && data.senderEmail is string && data.senderEmail.size() >= 3 && data.senderEmail.size() <= 160
+        && data.recipientName is string && data.recipientName.size() <= 120
+        && data.recipientEmail is string && data.recipientEmail.size() <= 160
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && isValidCategory(data.category)
+        && data.message is string && data.message.size() <= 2000
+        && data.isPasswordProtected is bool
+        && data.status in ['active', 'revoked']
+        && data.expiresAtMs is number && data.expiresAtMs > 0
+        && data.fileCount is number && data.fileCount >= 1 && data.fileCount <= 50
+        && data.totalSizeBytes is number && data.totalSizeBytes >= 0
+        && isValidFileList(data.files, 1)
+        && data.emailSent is bool
+        && data.emailSubject is string && data.emailSubject.size() <= 200
+        && data.emailSentAtMs is number && data.emailSentAtMs >= 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPortalShare(data) {
+      return data.keys().hasAll([
+          'shareId', 'ownerId', 'title', 'category', 'message',
+          'senderCompany', 'senderDisplayName', 'branding', 'isPasswordProtected',
+          'passwordSalt', 'encryptedFilesPayload', 'files', 'fileCount',
+          'totalSizeBytes', 'status', 'expiresAtMs', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'shareId', 'ownerId', 'title', 'category', 'message',
+          'senderCompany', 'senderDisplayName', 'branding', 'isPasswordProtected',
+          'passwordSalt', 'encryptedFilesPayload', 'files', 'fileCount',
+          'totalSizeBytes', 'status', 'expiresAtMs', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.shareId)
+        && data.ownerId is string && data.ownerId == request.auth.uid && data.ownerId.size() <= 128
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && isValidCategory(data.category)
+        && data.message is string && data.message.size() <= 2000
+        && data.senderCompany is string && data.senderCompany.size() >= 1 && data.senderCompany.size() <= 120
+        && data.senderDisplayName is string && data.senderDisplayName.size() >= 1 && data.senderDisplayName.size() <= 120
+        && isValidBranding(data.branding)
+        && data.isPasswordProtected is bool
+        && data.passwordSalt is string && data.passwordSalt.size() <= 128
+        && data.encryptedFilesPayload is string && data.encryptedFilesPayload.size() <= 100000
+        && (
+          (data.isPasswordProtected == true && data.files is list && data.files.size() == 0 && data.encryptedFilesPayload.size() > 0 && data.passwordSalt.size() > 0) ||
+          (data.isPasswordProtected == false && isValidFileList(data.files, 1) && data.encryptedFilesPayload.size() == 0)
+        )
+        && data.fileCount is number && data.fileCount >= 1 && data.fileCount <= 50
+        && data.totalSizeBytes is number && data.totalSizeBytes >= 0
+        && data.status in ['active', 'revoked']
+        && data.expiresAtMs is number && data.expiresAtMs > 0
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAccessEvent(data) {
+      return data.keys().hasAll([
+          'eventId', 'shareId', 'ownerId', 'transferTitle',
+          'eventType', 'fileName', 'deviceLabel', 'isRead', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'eventId', 'shareId', 'ownerId', 'transferTitle',
+          'eventType', 'fileName', 'deviceLabel', 'isRead', 'createdAt'
+        ])
+        && isValidId(data.eventId)
+        && isValidId(data.shareId)
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
+        && data.transferTitle is string && data.transferTitle.size() >= 1 && data.transferTitle.size() <= 160
+        && data.eventType in ['opened', 'unlocked', 'previewed', 'downloaded']
+        && data.fileName is string && data.fileName.size() <= 255
+        && data.deviceLabel is string && data.deviceLabel.size() <= 80
+        && data.isRead is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidBrandSettings(data) {
+      return data.keys().hasAll([
+          'ownerId', 'companyName', 'tagline', 'accentColor',
+          'welcomeHeadline', 'supportContact', 'footerNote', 'showBanner', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'companyName', 'tagline', 'accentColor',
+          'welcomeHeadline', 'supportContact', 'footerNote', 'showBanner', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && data.ownerId.size() <= 128
+        && data.companyName is string && data.companyName.size() >= 1 && data.companyName.size() <= 120
+        && data.tagline is string && data.tagline.size() <= 180
+        && data.accentColor is string && data.accentColor.size() == 7 && data.accentColor.matches('^#[0-9a-fA-F]{6}$')
+        && data.welcomeHeadline is string && data.welcomeHeadline.size() <= 160
+        && data.supportContact is string && data.supportContact.size() <= 160
+        && data.footerNote is string && data.footerNote.size() <= 240
+        && data.showBanner is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEmailTemplate(data) {
+      return data.keys().hasAll([
+          'templateId', 'ownerId', 'name', 'category', 'subject', 'body', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'templateId', 'ownerId', 'name', 'category', 'subject', 'body', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.templateId)
+        && data.ownerId is string && data.ownerId == request.auth.uid && data.ownerId.size() <= 128
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && isValidCategory(data.category)
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 200
+        && data.body is string && data.body.size() >= 1 && data.body.size() <= 4000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 4. Master Transfer Collection (Owner-Only PII)
+    match /transfers/{transferId} {
+      allow get: if isValidId(transferId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(transferId)
+        && isValidTransfer(incoming())
+        && incoming().transferId == transferId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/portalShares/$(incoming().shareId));
+
+      allow update: if isVerifiedUser()
+        && isValidId(transferId)
+        && isValidTransfer(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().transferId == existing().transferId
+        && incoming().shareId == existing().shareId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['expiresAtMs', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['emailSent', 'emailSubject', 'emailSentAtMs', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['isPasswordProtected', 'updatedAt'])
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(transferId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    // 5. Public Portal Share Collection (PII-Free, Get by Exact ID Only)
+    match /portalShares/{shareId} {
+      allow get: if isValidId(shareId);
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(shareId)
+        && isValidPortalShare(incoming())
+        && incoming().shareId == shareId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(shareId)
+        && isValidPortalShare(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().shareId == existing().shareId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['expiresAtMs', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['isPasswordProtected', 'passwordSalt', 'encryptedFilesPayload', 'files', 'updatedAt']) ||
+          incoming().diff(existing()).affectedKeys().hasOnly(['branding', 'updatedAt'])
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(shareId)
+        && existing().ownerId == request.auth.uid;
+
+      // 6. Access Events Subcollection (Client logging + Owner read/mark-read)
+      match /accessEvents/{eventId} {
+        allow get: if isValidId(shareId) && isValidId(eventId) && isSignedIn() && existing().ownerId == request.auth.uid;
+        allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isValidId(shareId)
+          && isValidId(eventId)
+          && isValidAccessEvent(incoming())
+          && incoming().eventId == eventId
+          && incoming().shareId == shareId
+          && incoming().isRead == false
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/portalShares/$(shareId))
+          && get(/databases/$(database)/documents/portalShares/$(shareId)).data.status == 'active'
+          && get(/databases/$(database)/documents/portalShares/$(shareId)).data.expiresAtMs > request.time.toMillis()
+          && get(/databases/$(database)/documents/portalShares/$(shareId)).data.ownerId == incoming().ownerId;
+
+        allow update: if isVerifiedUser()
+          && isValidId(shareId)
+          && isValidId(eventId)
+          && isValidAccessEvent(incoming())
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().eventId == existing().eventId
+          && incoming().shareId == existing().shareId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['isRead']);
+
+        allow delete: if isVerifiedUser()
+          && isValidId(shareId)
+          && isValidId(eventId)
+          && existing().ownerId == request.auth.uid;
+      }
+    }
+
+    // 7. Collection Group Rule for Real-Time Notification Stream
+    match /{path=**}/accessEvents/{eventId} {
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+    }
+
+    // 8. Custom Branding Settings (Owner-Only)
+    match /brandSettings/{userId} {
+      allow get: if isSignedIn() && request.auth.uid == userId;
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && request.auth.uid == userId
+        && isValidBrandSettings(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && request.auth.uid == userId
+        && isValidBrandSettings(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'companyName', 'tagline', 'accentColor', 'welcomeHeadline',
+          'supportContact', 'footerNote', 'showBanner', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    // 9. Custom Email Templates (Owner-Only)
+    match /emailTemplates/{templateId} {
+      allow get: if isValidId(templateId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(templateId)
+        && isValidEmailTemplate(incoming())
+        && incoming().templateId == templateId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(templateId)
+        && isValidEmailTemplate(incoming())
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().templateId == existing().templateId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'category', 'subject', 'body', 'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(templateId)
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Electro Metal Pressings — Secure Transfer",
+  "description": "Large file sharing, preview, and branded client download portal powered by Google Drive and Gmail for Electro Metal Pressings Pvt Ltd.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

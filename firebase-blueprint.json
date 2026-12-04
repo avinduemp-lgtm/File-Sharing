@@ -1,0 +1,201 @@
+{
+  "entities": {
+    "Transfer": {
+      "title": "Transfer",
+      "description": "Owner-scoped record of a secure file transfer package stored in Google Drive and shared with a client.",
+      "type": "object",
+      "properties": {
+        "transferId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shareId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "recipientName": { "type": "string", "maxLength": 120 },
+        "recipientEmail": { "type": "string", "maxLength": 160 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["datasheet", "catalog", "cad_drawing", "quality_cert", "rfq_package", "general"] },
+        "message": { "type": "string", "maxLength": 2000 },
+        "isPasswordProtected": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "expiresAtMs": { "type": "number" },
+        "fileCount": { "type": "number" },
+        "totalSizeBytes": { "type": "number" },
+        "files": { "type": "array" },
+        "emailSent": { "type": "boolean" },
+        "emailSubject": { "type": "string", "maxLength": 200 },
+        "emailSentAtMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "transferId",
+        "shareId",
+        "ownerId",
+        "senderName",
+        "senderEmail",
+        "recipientName",
+        "recipientEmail",
+        "title",
+        "category",
+        "message",
+        "isPasswordProtected",
+        "status",
+        "expiresAtMs",
+        "fileCount",
+        "totalSizeBytes",
+        "files",
+        "emailSent",
+        "emailSubject",
+        "emailSentAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PortalShare": {
+      "title": "PortalShare",
+      "description": "PII-free client download portal record retrieved by exact shareId, holding branding and optionally AES-GCM encrypted file links.",
+      "type": "object",
+      "properties": {
+        "shareId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["datasheet", "catalog", "cad_drawing", "quality_cert", "rfq_package", "general"] },
+        "message": { "type": "string", "maxLength": 2000 },
+        "senderCompany": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderDisplayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "branding": { "type": "object" },
+        "isPasswordProtected": { "type": "boolean" },
+        "passwordSalt": { "type": "string", "maxLength": 128 },
+        "encryptedFilesPayload": { "type": "string", "maxLength": 100000 },
+        "files": { "type": "array" },
+        "fileCount": { "type": "number" },
+        "totalSizeBytes": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "expiresAtMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "shareId",
+        "ownerId",
+        "title",
+        "category",
+        "message",
+        "senderCompany",
+        "senderDisplayName",
+        "branding",
+        "isPasswordProtected",
+        "passwordSalt",
+        "encryptedFilesPayload",
+        "files",
+        "fileCount",
+        "totalSizeBytes",
+        "status",
+        "expiresAtMs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AccessEvent": {
+      "title": "AccessEvent",
+      "description": "Real-time access event logged when a client opens, unlocks, previews, or downloads a shared transfer.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "shareId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "transferTitle": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "eventType": { "type": "string", "enum": ["opened", "unlocked", "previewed", "downloaded"] },
+        "fileName": { "type": "string", "maxLength": 255 },
+        "deviceLabel": { "type": "string", "maxLength": 80 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "eventId",
+        "shareId",
+        "ownerId",
+        "transferTitle",
+        "eventType",
+        "fileName",
+        "deviceLabel",
+        "isRead",
+        "createdAt"
+      ]
+    },
+    "BrandSettings": {
+      "title": "BrandSettings",
+      "description": "Custom company branding configuration for Electro Metal Pressings Pvt Ltd download portals.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "companyName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 180 },
+        "accentColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "welcomeHeadline": { "type": "string", "maxLength": 160 },
+        "supportContact": { "type": "string", "maxLength": 160 },
+        "footerNote": { "type": "string", "maxLength": 240 },
+        "showBanner": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "companyName",
+        "tagline",
+        "accentColor",
+        "welcomeHeadline",
+        "supportContact",
+        "footerNote",
+        "showBanner",
+        "updatedAt"
+      ]
+    },
+    "EmailTemplate": {
+      "title": "EmailTemplate",
+      "description": "Saved email dispatch templates for sending transfer links via Gmail.",
+      "type": "object",
+      "properties": {
+        "templateId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["datasheet", "catalog", "cad_drawing", "quality_cert", "rfq_package", "general"] },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "templateId",
+        "ownerId",
+        "name",
+        "category",
+        "subject",
+        "body",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/transfers/{transferId}": {
+      "schema": { "$ref": "#/entities/Transfer" },
+      "description": "Owner-only master transfer records including recipient details and Drive file metadata."
+    },
+    "/portalShares/{shareId}": {
+      "schema": { "$ref": "#/entities/PortalShare" },
+      "description": "PII-free public portal share metadata accessed by exact shareId."
+    },
+    "/portalShares/{shareId}/accessEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/AccessEvent" },
+      "description": "Client access audit events for real-time notifications."
+    },
+    "/brandSettings/{userId}": {
+      "schema": { "$ref": "#/entities/BrandSettings" },
+      "description": "User-scoped portal branding settings for Electro Metal Pressings Pvt Ltd."
+    },
+    "/emailTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/EmailTemplate" },
+      "description": "User-scoped custom email templates for sending transfer packages."
+    }
+  }
+}
