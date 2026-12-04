@@ -337,8 +337,22 @@ export const NewTransferModal: React.FC<NewTransferModalProps> = ({
             className="flex-1 overflow-y-auto p-6 space-y-6"
           >
             {errorMsg && (
-              <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
-                {errorMsg}
+              <div className="p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 leading-relaxed break-words">
+                {errorMsg.split(/(https:\/\/[^\s]+)/g).map((part, idx) =>
+                  part.startsWith('https://') ? (
+                    <a
+                      key={idx}
+                      href={part}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline font-semibold text-red-900 hover:text-red-700"
+                    >
+                      {part}
+                    </a>
+                  ) : (
+                    <span key={idx}>{part}</span>
+                  )
+                )}
               </div>
             )}
 

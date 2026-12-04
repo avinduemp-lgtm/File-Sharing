@@ -12,6 +12,34 @@ interface DriveFileResponse {
   thumbnailLink?: string;
 }
 
+function formatWorkspaceApiError(prefix: string, rawText: string): string {
+  try {
+    const parsed = JSON.parse(rawText) as {
+      error?: {
+        message?: string;
+        details?: Array<{
+          reason?: string;
+          metadata?: { activationUrl?: string; serviceTitle?: string };
+        }>;
+      };
+    };
+    const errObj = parsed?.error;
+    const disabledDetail = errObj?.details?.find(
+      (d) => d.reason === 'SERVICE_DISABLED'
+    );
+    if (disabledDetail?.metadata?.activationUrl) {
+      const title = disabledDetail.metadata.serviceTitle || 'Google Workspace API';
+      return `${title} is not enabled on your Google Cloud project yet. Open ${disabledDetail.metadata.activationUrl} to enable it, wait 1-2 minutes, and try again.`;
+    }
+    if (errObj?.message) {
+      return `${prefix}: ${errObj.message}`;
+    }
+  } catch {
+    // Non-JSON response body
+  }
+  return `${prefix}: ${rawText}`;
+}
+
 export async function ensureEmpFolder(accessToken: string): Promise<string> {
   const query = encodeURIComponent(
     `name = '${EMP_FOLDER_NAME}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`
@@ -28,7 +56,7 @@ export async function ensureEmpFolder(accessToken: string): Promise<string> {
   }
   if (!searchRes.ok) {
     const errText = await searchRes.text();
-    throw new Error(`Google Drive folder lookup failed: ${errText}`);
+    throw new Error(formatWorkspaceApiError('Google Drive folder lookup failed', errText));
   }
 
   const searchJson = (await searchRes.json()) as { files?: { id: string; name: string }[] };
@@ -50,7 +78,7 @@ export async function ensureEmpFolder(accessToken: string): Promise<string> {
 
   if (!createRes.ok) {
     const errText = await createRes.text();
-    throw new Error(`Could not create Drive folder: ${errText}`);
+    throw new Error(formatWorkspaceApiError('Could not create Drive folder', errText));
   }
 
   const created = (await createRes.json()) as { id: string };
@@ -88,7 +116,7 @@ export async function uploadFileToDriveResumable(
   }
   if (!initRes.ok) {
     const errText = await initRes.text();
-    throw new Error(`Failed to start Drive upload for ${file.name}: ${errText}`);
+    throw new Error(formatWorkspaceApiError(`Failed to start Drive upload for ${file.name}`, errText));
   }
 
   const uploadUrl = initRes.headers.get('Location');
@@ -335,6 +363,6 @@ export async function sendTransferEmailViaGmail(
   }
   if (!res.ok) {
     const errText = await res.text();
-    throw new Error(`Gmail failed to send message: ${errText}`);
+    throw new Error(formatWorkspaceApiError('Gmail failed to send message', errText));
   }
 }

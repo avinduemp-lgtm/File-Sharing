@@ -157,8 +157,22 @@ export const EmailSendModal: React.FC<EmailSendModalProps> = ({
 
           <div className="p-6 overflow-y-auto space-y-4">
             {errorMsg && (
-              <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
-                {errorMsg}
+              <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 leading-relaxed break-words">
+                {errorMsg.split(/(https:\/\/[^\s]+)/g).map((part, idx) =>
+                  part.startsWith('https://') ? (
+                    <a
+                      key={idx}
+                      href={part}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline font-semibold text-red-900 hover:text-red-700"
+                    >
+                      {part}
+                    </a>
+                  ) : (
+                    <span key={idx}>{part}</span>
+                  )
+                )}
               </div>
             )}
 
